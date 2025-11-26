@@ -1,0 +1,51 @@
+{
+  "Dhcp4": {
+    "interfaces-config": {
+      "interfaces": [ "eth0" ]
+    },
+    "control-socket": {
+      "socket-type": "unix",
+      "socket-name": "/tmp/kea4-ctrl-socket"
+    },
+    "lease-database": {
+      "type": "memfile",
+      "persist": true,
+      "name": "/leases/kea-leases4.csv"
+    },
+    "valid-lifetime": 4000,
+    "renew-timer": 1000,
+    "rebind-timer": 2000,
+
+    "option-data": [
+      { "name": "routers",        "data": "192.168.1.1" },
+      { "name": "domain-name",    "data": "home.arpa" },
+      { "name": "domain-name-servers", "data": "192.168.1.2" },
+      { "name": "ntp-servers",    "data": "192.168.1.2" }
+    ],
+
+    "subnet4": [
+      {
+        "subnet": "192.168.1.0/24",
+
+        "pools": [
+          { "pool": "192.168.1.100 - 192.168.1.200" }
+        ],
+
+        "reservations": [
+          {
+            "hw-address": "D8:3A:DD:01:2E:7E",
+            "ip-address": "192.168.1.2"
+          },
+          {
+            "hw-address": "F6:B6:1A:7E:F8:95",
+            "ip-address": "192.168.1.10"
+          },
+          {
+            "hw-address": "B8:27:EB:F0:E9:F1",
+            "ip-address": "192.168.1.11"
+          }
+        ]
+      }
+    ]
+  }
+}

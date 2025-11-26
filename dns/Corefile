@@ -1,0 +1,31 @@
+grannycloud.com {
+    log
+    errors
+    file /zones/grannycloud.com.zone
+}
+
+mesa-ami.com {
+    log
+    errors
+    file /zones/mesa-ami.com.zone
+}
+
+sync-mesa-ami.com {
+    log
+    errors
+    file /zones/sync-mesa-ami.com.zone
+}
+
+home.arpa {
+    log
+    errors
+    file /zones/home.arpa
+}
+
+. {
+    log
+    errors
+    # Resolver recursivo para TODO lo demás
+    forward . 192.168.170.20 192.168.170.30
+}
+

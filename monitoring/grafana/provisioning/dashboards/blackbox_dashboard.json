@@ -1,0 +1,68 @@
+{
+  "id": null,
+  "uid": "blackboxchecks",
+  "title": "Blackbox Probes (Optimized)",
+  "tags": ["blackbox", "http", "dns"],
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "HTTP Status - www.grannycloud.com",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "probe_success{instance=\"https://www.grannycloud.com\"}"
+        }
+      ],
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 4}
+    },
+    {
+      "type": "stat",
+      "title": "HTTP Status - www.mesa-ami.com",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "probe_success{instance=\"https://www.mesa-ami.com\"}"
+        }
+      ],
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 4}
+    },
+    {
+      "type": "stat",
+      "title": "HTTP Status - www.sync-mesa-ami.com",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "probe_success{instance=\"https://www.sync-mesa-ami.com\"}"
+        }
+      ],
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 4}
+    },
+    {
+      "type": "graph",
+      "title": "DNS Resolution Time (grannycloud.com)",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "probe_dns_lookup_time_seconds{instance=\"192.168.1.2\"}"
+        }
+      ],
+      "gridPos": {"x": 0, "y": 4, "w": 24, "h": 8}
+    },
+    {
+      "type": "graph",
+      "title": "HTTP Latency (All Domains)",
+      "datasource": "Prometheus",
+      "targets": [
+        {
+          "expr": "probe_http_duration_seconds"
+        }
+      ],
+      "gridPos": {"x": 0, "y": 12, "w": 24, "h": 8}
+    }
+  ]
+}
+

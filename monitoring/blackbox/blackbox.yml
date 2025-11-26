@@ -1,0 +1,10 @@
+modules:
+  http_2xx:
+    prober: http
+    timeout: 5s
+
+  dns_lookup:
+    prober: dns
+    timeout: 5s
+    dns:
+      query_name: "www.grannycloud.com"

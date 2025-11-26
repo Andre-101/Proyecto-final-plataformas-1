@@ -1,0 +1,15 @@
+$ORIGIN grannycloud.com.
+$TTL 3600
+
+@   IN SOA ns.grannycloud.com. admin.grannycloud.com. (
+        2025112601 ; serial
+        7200       ; refresh
+        1800       ; retry
+        1209600    ; expire
+        3600 )     ; minimum
+
+    IN NS ns.grannycloud.com.
+
+ns      IN A 192.168.1.2
+
+www     IN A 192.168.1.2

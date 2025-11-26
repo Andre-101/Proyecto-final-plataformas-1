@@ -1,0 +1,15 @@
+$ORIGIN mesa-ami.com.
+$TTL 3600
+
+@   IN SOA ns.mesa-ami.com. admin.mesa-ami.com. (
+        2025112601 ; serial
+        7200
+        1800
+        1209600
+        3600 )
+
+    IN NS ns.mesa-ami.com.
+
+ns      IN A 192.168.1.2
+
+www     IN A 192.168.1.2
